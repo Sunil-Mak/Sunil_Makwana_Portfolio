@@ -259,6 +259,12 @@ October 2024
 ![About](screenshots/About.png)
 
 ---
+## 👨‍💻 About_Research
+
+![About](screenshots/ResearchPaper.png)
+
+---
+
 
 ## 💼 Projects
 
@@ -268,7 +274,7 @@ October 2024
 
 ## 🎓 Experience
 
-![Experience](screenshots/experience.png)
+![Experience](screenshots/Experience.png)
 
 ---
 
