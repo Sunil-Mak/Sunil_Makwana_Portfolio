@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found{% endblock %}
+{% block content %}
+  <section class="reveal hero">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>The page you are looking for may have moved or no longer exists.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('main.index') }}">Go Home</a>
+    </div>
+  </section>
+{% endblock %}

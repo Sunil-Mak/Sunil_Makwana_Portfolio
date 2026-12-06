@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+  <section class="reveal">
+    <p class="eyebrow">Project</p>
+    <h1>{{ project.title }}</h1>
+    <p class="hero-summary">{{ project.description }}</p>
+    <div class="tag-row">
+      {% for tag in project.tags %}
+        <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% if project.features %}
+      <div class="section-heading">
+        <p class="eyebrow">Highlights</p>
+      </div>
+      <ul class="feature-list">
+        {% for feature in project.features %}
+          <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <div class="hero-actions">
+      <a class="button secondary" href="{{ url_for('main.projects') }}">&larr; Back to projects</a>
+      <a class="button ghost" href="{{ project.repo or 'https://github.com/Sunil-Mak' }}" target="_blank" rel="noopener">
+        {{ 'View repository' if project.repo else 'See more on GitHub' }}
+      </a>
+    </div>
+  </section>
+{% endblock %}

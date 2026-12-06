@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Experience{% endblock %}
+{% block content %}
+  <section class="reveal">
+    <p class="eyebrow">Journey</p>
+    <h1>Experience</h1>
+    <ul class="timeline">
+      {% for entry in timeline %}
+        <li class="timeline-item {{ 'timeline-work' if entry.kind == 'work' else 'timeline-education' }}">
+          <span class="timeline-tag">{{ 'WORK' if entry.kind == 'work' else 'EDU' }}</span>
+          <div>
+            <strong>{{ entry.role }}</strong>
+            <span>{{ entry.place }}</span>
+            <small>{{ entry.period }}</small>
+            {% if entry.details %}
+              <ul class="feature-list">
+                {% for detail in entry.details %}
+                  <li>{{ detail }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

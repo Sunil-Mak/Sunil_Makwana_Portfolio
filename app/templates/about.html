@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+  <section class="reveal">
+    <p class="eyebrow">About</p>
+    <h1>Hi, I'm {{ profile.name }}.</h1>
+    <p class="hero-summary">{{ profile.summary }}</p>
+    <p class="hero-summary">
+      Based in {{ profile.location }}, I enjoy taking a project from a blank file to a working,
+      secure application - focusing on clean backend logic with Flask and Python, then wiring it
+      up to an interface people actually enjoy using.
+    </p>
+  </section>
+
+  <section class="reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Core Skills</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      {% for group in skills %}
+        <div class="skill-card tilt-card">
+          <h3>{{ group.category }}</h3>
+          <div class="tag-row">
+            {% for item in group.tools %}
+              <span class="tag">{{ item }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Education</p>
+      <h2>Academic background</h2>
+    </div>
+    <ul class="timeline">
+      {% for entry in education %}
+        <li class="timeline-item timeline-education">
+          <span class="timeline-tag">EDU</span>
+          <div>
+            <strong>{{ entry.role }}</strong>
+            <span>{{ entry.place }}</span>
+            <small>{{ entry.period }}</small>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Research &amp; Publication</p>
+      <h2>Published work</h2>
+    </div>
+    {% for pub in publications %}
+      <div class="pub-card tilt-card">
+        <div class="pub-badge">&#9733; Published Research</div>
+        <div class="pub-card-grid">
+          <div class="pub-card-body">
+            <h3 class="pub-title">{{ pub.title }}</h3>
+            <p class="pub-desc">{{ pub.description }}</p>
+            <div class="pub-meta-row">
+              <span class="pub-meta-label">Authors</span>
+              <span class="pub-meta-value">{{ pub.authors }}</span>
+            </div>
+            <div class="pub-meta-row">
+              <span class="pub-meta-label">Journal</span>
+              <span class="pub-meta-value">{{ pub.venue }} &middot; {{ pub.detail }}</span>
+            </div>
+            <div class="pub-actions">
+              <a class="pub-doi-btn" href="{{ pub.doi_url }}" target="_blank" rel="noopener">
+                DOI: {{ pub.doi }} &rarr;
+              </a>
+            </div>
+          </div>
+          {% if pub.certificate %}
+            <a class="pub-cert-frame" href="{{ url_for('static', filename=pub.certificate) }}" target="_blank" rel="noopener">
+              <img src="{{ url_for('static', filename=pub.certificate) }}" alt="Publication certificate">
+              <span class="pub-cert-hint">View certificate</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+
+  <section class="reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Certifications</p>
+      <h2>SoloLearn</h2>
+    </div>
+    <div class="tag-row">
+      {% for cert in certifications %}
+        <span class="tag tag-cert">{{ cert.title }} &middot; {{ cert.issuer }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="section-heading">
+      <p class="eyebrow">Languages</p>
+      <h2>Spoken languages</h2>
+    </div>
+    <div class="tag-row">
+      {% for language in profile.languages %}
+        <span class="tag">{{ language }}</span>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

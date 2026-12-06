@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Server Error{% endblock %}
+{% block content %}
+  <section class="reveal hero">
+    <p class="eyebrow">500</p>
+    <h1>Something went wrong</h1>
+    <p>Please try again shortly or return to the homepage.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('main.index') }}">Go Home</a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sunil Makwana{% endblock %} - Sunil Makwana</title>
+    <meta name="description" content="Sunil Makwana - Python, Flask and full stack developer portfolio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark">&lt;/&gt;</span>Sunil Makwana</a>
+        <nav class="navbar" aria-label="Main navigation">
+          <a href="{{ url_for('main.index') }}">Home</a>
+          <a href="{{ url_for('main.about') }}">About</a>
+          <a href="{{ url_for('main.projects') }}">Projects</a>
+          <a href="{{ url_for('main.experience') }}">Experience</a>
+          <a href="{{ url_for('main.contact') }}">Contact</a>
+          <a class="nav-cta" href="{{ url_for('static', filename='files/Sunil_Makwana_Resume.pdf') }}" target="_blank" rel="noopener">Resume</a>
+        </nav>
+      </header>
+
+      <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Sunil Makwana. Built with Flask.</p>
+        <div class="footer-links">
+          <a href="https://github.com/Sunil-Mak" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/sunil-makwana-143a01268/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:sunilmak2003@gmail.com">Email</a>
+        </div>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cursor.js') }}"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
