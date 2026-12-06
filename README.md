@@ -250,19 +250,19 @@ October 2024
 
 ## 🏠 Home
 
-![Home](screenshots/home.png)
+![Home](screenshots/Home.png)
 
 ---
 
 ## 👨‍💻 About
 
-![About](screenshots/about.png)
+![About](screenshots/About.png)
 
 ---
 
 ## 💼 Projects
 
-![Projects](screenshots/projects.png)
+![Projects](screenshots/Projects.png)
 
 ---
 
@@ -274,7 +274,7 @@ October 2024
 
 ## 📬 Contact
 
-![Contact](screenshots/contact.png)
+![Contact](screenshots/Contact.png)
 
 ---
 
